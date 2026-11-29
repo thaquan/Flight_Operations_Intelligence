@@ -33,3 +33,20 @@ __pycache__/
 # Local developer tooling
 .agents/
 .vscode/
+
+# Local AI coding assistant settings and instruction files
+.agent/
+.codex/
+.claude/
+.cursor/
+.windsurf/
+.roo/
+.continue/
+.gemini/
+.aider*
+.mcp.json
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.github/copilot-instructions.md
+.github/instructions/
