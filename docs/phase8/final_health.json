@@ -1,0 +1,74 @@
+{
+    "warehouse":  {
+                      "checked_at_utc":  "2026-11-28T15:41:46.113942+00:00",
+                      "status":  "REVIEW",
+                      "checks":  [
+                                     {
+                                         "name":  "source",
+                                         "status":  "PASS",
+                                         "detail":  {
+                                                        "verified_months":  24
+                                                    }
+                                     },
+                                     {
+                                         "name":  "bronze",
+                                         "status":  "PASS",
+                                         "detail":  {
+                                                        "verified_months":  24,
+                                                        "rows":  14080680
+                                                    }
+                                     },
+                                     {
+                                         "name":  "warehouse",
+                                         "status":  "REVIEW",
+                                         "detail":  {
+                                                        "silver_reconciliation":  "pass",
+                                                        "silver_months":  24,
+                                                        "silver_rows":  14080680,
+                                                        "audit_months":  24,
+                                                        "audit_rows":  14080680,
+                                                        "last_silver_load_utc":  "2026-11-17T13:29:44.126891+00:00",
+                                                        "gold_months":  24,
+                                                        "gold_rows":  14080680,
+                                                        "quality":  {
+                                                                        "PASS":  6,
+                                                                        "REVIEW":  2,
+                                                                        "FAIL":  0
+                                                                    },
+                                                        "quality_status":  "REVIEW"
+                                                    }
+                                     }
+                                 ]
+                  },
+    "orchestration":  {
+                          "checked_at_utc":  "2026-11-28T15:41:58.099947+00:00",
+                          "status":  "PASS",
+                          "checks":  [
+                                         {
+                                             "name":  "webserver",
+                                             "status":  "PASS",
+                                             "detail":  {
+                                                            "http":  200
+                                                        }
+                                         },
+                                         {
+                                             "name":  "dagster",
+                                             "status":  "PASS",
+                                             "detail":  {
+                                                            "required_daemons":  {
+                                                                                     "SENSOR":  true,
+                                                                                     "BACKFILL":  true,
+                                                                                     "SCHEDULER":  true,
+                                                                                     "QUEUED_RUN_COORDINATOR":  true,
+                                                                                     "ASSET":  true,
+                                                                                     "FRESHNESS_DAEMON":  true
+                                                                                 },
+                                                            "weekly_audit":  "STOPPED",
+                                                            "partition_coverage":  24,
+                                                            "unexpected_failures":  0,
+                                                            "last_success_utc":  "2026-11-24T15:33:31.797971+00:00"
+                                                        }
+                                         }
+                                     ]
+                      }
+}
