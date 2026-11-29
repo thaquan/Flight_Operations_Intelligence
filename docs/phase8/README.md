@@ -6,7 +6,7 @@
 | M8.2 | Selective query/index optimization experiments | Verified locally; no production index migration |
 | M8.3 | Pipeline performance evaluation | Verified locally; retain production defaults |
 | M8.4 | Architecture and reproducibility | Verified clean checkout, one real month and synthetic full DAG |
-| M8.5 | Technical documentation and final acceptance | Verified locally; release awaits final CI |
+| M8.5 | Technical documentation and final acceptance | Technically accepted; release pending |
 
 Start with [M8.1 performance baseline](performance_baseline.md) and
 [measured summary](baseline_results.json). Existing Phase 7 acceptance

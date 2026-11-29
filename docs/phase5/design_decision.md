@@ -2,8 +2,8 @@
 
 **Decision on 2026-11-21:** Flight Network Atlas x Ops Risk Intel.
 This replaces Aviation Command as the selected style for the five-page
-Power BI report. The earlier M5.1 preview/theme remain in the repository
-as historical design alternatives and are not deleted.
+Power BI report. Earlier design alternatives remain available in Git
+history. See the [accepted report](m55_acceptance.md) for the final design.
 
 ## Design language
 

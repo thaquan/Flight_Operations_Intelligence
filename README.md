@@ -11,7 +11,7 @@
 
 A reproducible, local-first platform that transforms two years of official U.S. Department of Transportation flight records into a validated PostgreSQL warehouse, business-ready analytics marts and an interactive Power BI report. This Data Engineering / Analytics portfolio project emphasizes source lineage, reliable KPI definitions, repeatable processing and evidence-based operational insights.
 
-**Status:** Phases 1-4 and the five-page Flight Performance dashboard (Phase 5) are complete at the [accepted baseline 93cf3dd](https://github.com/thaquan/Flight_Operations_Intelligence/commit/93cf3ddd00691337e5204cc5b49aaad33b748b32). Phase 7: Dagster orchestration is complete for the local-first historical scope ([M7.1-M7.5 acceptance](docs/phase7/acceptance.md)). Phase 8 is technically accepted for the documented scope ([final acceptance](docs/phase8/acceptance.md)); v1.0.0 publication awaits final remote CI. NOAA enrichment and a separate risk dashboard are deferred.
+**Status:** Phases 1-4 and the five-page Flight Performance dashboard (Phase 5) are complete at the [accepted baseline 93cf3dd](https://github.com/thaquan/Flight_Operations_Intelligence/commit/93cf3ddd00691337e5204cc5b49aaad33b748b32). Phase 7: Dagster orchestration is complete for the local-first historical scope ([M7.1-M7.5 acceptance](docs/phase7/acceptance.md)). Phase 8 is technically accepted for the documented scope ([final acceptance](docs/phase8/acceptance.md)); v1.0.0 publication is pending. NOAA enrichment and a separate risk dashboard are deferred.
 
 [Dashboard](#power-bi-dashboard) | [Architecture](#system-architecture) | [Insights](#key-business-insights) | [Getting started](#getting-started) | [Roadmap](#roadmap)
 
@@ -64,7 +64,7 @@ Actual Power BI Desktop report canvases captured on 24 November 2026 with YEAR /
 | **Delay Causes** | **Seasonal Trends** |
 | [![Monthly attributed delay minutes and cause share donut](docs/phase5/screenshots/04-delay-causes.png)](docs/phase5/screenshots/04-delay-causes.png) | [![Monthly delay rate heatmap and year-over-year percentage-point changes](docs/phase5/screenshots/05-seasonal-trends.png)](docs/phase5/screenshots/05-seasonal-trends.png) |
 
-Click any screenshot to view it at full size. See the [report guide](docs/phase5/README.md) and [acceptance report](docs/phase5/m55_acceptance.md) for the interaction and reconciliation evidence. The [original M5.1 design concept](docs/phase5/dashboard_preview.png) is retained separately as historical design documentation.
+Click any screenshot to view it at full size. See the [report guide](docs/phase5/README.md) and [acceptance report](docs/phase5/m55_acceptance.md) for the interaction and reconciliation evidence.
 
 The PBIP stores report definitions and semantic metadata, not portable imported data. Reproduce the warehouse and enter PostgreSQL credentials locally to refresh it. No Fabric deployment is claimed.
 
@@ -184,10 +184,16 @@ CI builds an isolated synthetic PostgreSQL fixture without downloading full BTS 
 | --- | --- |
 | Uncompressed CSVs vs Bronze Parquet | 6.37 GB vs 445 MB (14.31:1 size ratio) |
 | Unchanged 24-month Bronze rerun | 3.918 s; all 24 partitions skipped |
-| Five Gold aggregates vs materialized flight fact | About 123 MB vs 6,307 MB (including indexes) |
-| Example top-20 origin query: route mart vs fact | 81.539 ms vs 5,913.233 ms (about 72.5x in one observed execution) |
+| Five Gold marts relative to the fact | About 1.96% of fact storage, including indexes |
+| Top-20 origin query: route mart vs fact (single historical execution) | 81.539 ms vs 5,913.233 ms (72.5x observed ratio) |
+| Top-20 origin query: route mart vs fact (three measured runs each, median) | 195.434 ms vs 5,394.855 ms (27.6x observed ratio, equivalent results) |
 
-These are measured local results, not cloud SLAs or universal speedup claims. Cache state, indexing, workload and hardware can affect timings. See [Bronze benchmark](docs/phase2/performance_benchmark.md) and [Gold mart benchmark](docs/phase3/m35_performance.md).
+These are separate local measurements, not a controlled before/after
+comparison, report latency or production SLAs. The BRIN and batch-size
+trials were isolated experiments, not production migrations.
+See the [benchmark summary](docs/phase8/benchmark_summary.md),
+[Bronze benchmark](docs/phase2/performance_benchmark.md) and
+[Gold mart benchmark](docs/phase3/m35_performance.md) for methods and limitations.
 
 ## Repository structure
 
@@ -234,14 +240,6 @@ After the warehouse is populated, open the PBIP in Desktop, configure local cred
 
 Dagster coordinates all 24 monthly partitions with two successful backfills. A full Gold build on an isolated 14,080,680-flight Silver snapshot passed 11 dbt models, 65 data tests and the quality gates (6 PASS, 2 documented REVIEW, 0 FAIL). The main warehouse was not rebuilt. See the [acceptance report](docs/phase7/acceptance.md) and [operational screenshots](docs/phase7/monitoring_runbook.md).
 
-## Measured performance
-
-The top-20 origin-airport workload returned equivalent results from the fact
-and route mart, with median PostgreSQL execution times of 5,394.855 ms and
-195.434 ms respectively (27.6x observed ratio). The five marts occupy about
-1.96% of the fact's storage including indexes. The BRIN and batch-size trials
-were isolated experiments, not production migrations. See the
-[benchmark summary](docs/phase8/benchmark_summary.md) for methods and limitations.
 
 The clean-checkout trial installed fresh dependencies, validated the full
 synthetic dbt DAG and reproduced one actual BTS month from ZIP through Gold.

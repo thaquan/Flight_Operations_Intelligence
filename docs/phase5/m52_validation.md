@@ -72,9 +72,9 @@ See m52_semantic_model.md for exact steps and modeling cautions.
   Windows file association in this session. No authentication prompt,
   refresh, in-memory Power BI import, or report render was verified.
   Data is accessible from PostgreSQL but not yet imported into Power BI.
-- The original M5.1 demo can be opened at
-  docs/phase5/dashboard_preview.png. The theme JSON is at
-  powerbi/themes/FlightOperationsIntelligence.json.
+- The original M5.1 concept was superseded by Flight Deck. See the
+  [final report acceptance](m55_acceptance.md) and the
+  [current source theme](../../powerbi/themes/FlightNetworkRiskIntel.json).
 - Keep Power BI import credentials exclusively in Desktop; do not
   place the local .env credentials into report files.
 
