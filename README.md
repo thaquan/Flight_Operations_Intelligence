@@ -11,7 +11,7 @@
 
 A reproducible, local-first platform that transforms two years of official U.S. Department of Transportation flight records into a validated PostgreSQL warehouse, business-ready analytics marts and an interactive Power BI report. This Data Engineering / Analytics portfolio project emphasizes source lineage, reliable KPI definitions, repeatable processing and evidence-based operational insights.
 
-**Status:** Phases 1-4 and the five-page Flight Performance dashboard (Phase 5) are complete at the [accepted baseline 93cf3dd](https://github.com/thaquan/Flight_Operations_Intelligence/commit/93cf3ddd00691337e5204cc5b49aaad33b748b32). Phase 7: Dagster orchestration is complete for the local-first historical scope ([M7.1-M7.5 acceptance](docs/phase7/acceptance.md)). Phase 8 is in progress: [M8.1 baseline](docs/phase8/performance_baseline.md), [M8.2 isolated index experiments](docs/phase8/index_optimization.md), [M8.3 pipeline performance](docs/phase8/pipeline_performance.md) and [M8.4 clean reproduction](docs/phase8/clean_reproduction.md) are verified locally. NOAA enrichment and a separate risk dashboard are deferred.
+**Status:** Phases 1-4 and the five-page Flight Performance dashboard (Phase 5) are complete at the [accepted baseline 93cf3dd](https://github.com/thaquan/Flight_Operations_Intelligence/commit/93cf3ddd00691337e5204cc5b49aaad33b748b32). Phase 7: Dagster orchestration is complete for the local-first historical scope ([M7.1-M7.5 acceptance](docs/phase7/acceptance.md)). Phase 8 is technically accepted for the documented scope ([final acceptance](docs/phase8/acceptance.md)); v1.0.0 publication awaits final remote CI. NOAA enrichment and a separate risk dashboard are deferred.
 
 [Dashboard](#power-bi-dashboard) | [Architecture](#system-architecture) | [Insights](#key-business-insights) | [Getting started](#getting-started) | [Roadmap](#roadmap)
 
@@ -22,8 +22,8 @@ A reproducible, local-first platform that transforms two years of official U.S. 
 | **14,080,680** scheduled flights | **5** interactive report pages |
 | **24** monthly BTS extracts (2024-2025) | **11** semantic tables, **11** relationships |
 | **15** reporting carriers, **358** airports (excluding Unknown) | **49** DAX measures |
-| **5** Gold analytics marts | **103** Python tests passed at acceptance |
-| **445 MB** Bronze Parquet (decimal MB) | **65** dbt data tests passed at Phase 4 |
+| **5** Gold analytics marts | **134** distinct Python tests verified at final acceptance |
+| **445 MB** Bronze Parquet (decimal MB) | **65** dbt data tests passed in full Gold acceptance |
 
 Evidence: [dataset validation](docs/phase1/2024_2025/phase1_validation.md), [star schema](docs/phase3/m34_validation.md), [Bronze benchmark](docs/phase2/performance_benchmark.md) and [BI acceptance](docs/phase5/m55_acceptance.md).
 
@@ -234,6 +234,20 @@ After the warehouse is populated, open the PBIP in Desktop, configure local cred
 
 Dagster coordinates all 24 monthly partitions with two successful backfills. A full Gold build on an isolated 14,080,680-flight Silver snapshot passed 11 dbt models, 65 data tests and the quality gates (6 PASS, 2 documented REVIEW, 0 FAIL). The main warehouse was not rebuilt. See the [acceptance report](docs/phase7/acceptance.md) and [operational screenshots](docs/phase7/monitoring_runbook.md).
 
+## Measured performance
+
+The top-20 origin-airport workload returned equivalent results from the fact
+and route mart, with median PostgreSQL execution times of 5,394.855 ms and
+195.434 ms respectively (27.6x observed ratio). The five marts occupy about
+1.96% of the fact's storage including indexes. The BRIN and batch-size trials
+were isolated experiments, not production migrations. See the
+[benchmark summary](docs/phase8/benchmark_summary.md) for methods and limitations.
+
+The clean-checkout trial installed fresh dependencies, validated the full
+synthetic dbt DAG and reproduced one actual BTS month from ZIP through Gold.
+The separate full-population M7.5 acceptance remains the evidence for the
+24-month build. See [clean reproduction](docs/phase8/clean_reproduction.md).
+
 ## Roadmap
 
 | Phase | Deliverable | Status |
@@ -245,7 +259,7 @@ Dagster coordinates all 24 monthly partitions with two successful backfills. A f
 | 5 | Power BI Flight Performance dashboard | Complete |
 | 6 | NOAA weather integration | Deferred / optional |
 | 7 | Dagster OSS: monthly ingestion, backfills, scheduled audits and run monitoring | Complete; M7.1-M7.5 accepted |
-| 8 | Performance optimization, architecture evidence and portfolio delivery | M8.1-M8.4 verified; M8.5 planned |
+| 8 | Performance optimization, architecture evidence and portfolio delivery | M8.1-M8.5 technically accepted; release pending |
 
 The original phase numbering is retained. Phase 6 is deferred to prioritize operating the existing pipeline in Phase 7. A separate operational risk dashboard, NOAA enrichment and downstream delay propagation remain optional future enhancements. See the [Phase 7 runbook](docs/phase7/README.md). Gold remains full rebuild; monthly Bronze/Silver ingestion is idempotent.
 
@@ -260,7 +274,9 @@ The original phase numbering is retained. Phase 6 is deferred to prioritize oper
 | Quality and exceptions | [Phase 4](docs/phase4/README.md), [validation](docs/phase4/validation.md) |
 | BI model and acceptance | [Phase 5](docs/phase5/README.md), [semantic model](docs/phase5/m52_semantic_model.md), [KPI catalog](docs/phase5/kpi_catalog.md), [acceptance](docs/phase5/m55_acceptance.md) |
 | Orchestration and backfill | [Phase 7 runbook](docs/phase7/README.md), [monitoring](docs/phase7/monitoring_runbook.md), [acceptance](docs/phase7/acceptance.md) |
-| Performance optimization | [Phase 8 plan](docs/phase8/README.md), [measured baseline](docs/phase8/performance_baseline.md), [index experiments](docs/phase8/index_optimization.md), [pipeline performance](docs/phase8/pipeline_performance.md) |
+| Performance evaluation | [Phase 8](docs/phase8/README.md), [benchmark summary](docs/phase8/benchmark_summary.md), [index experiments](docs/phase8/index_optimization.md), [pipeline performance](docs/phase8/pipeline_performance.md) |
+| Architecture and reproduction | [Final architecture](docs/phase8/architecture.md), [engineering decisions](docs/phase8/engineering_decisions.md), [clean checkout evidence](docs/phase8/clean_reproduction.md) |
+| Final technical acceptance | [Acceptance report](docs/phase8/acceptance.md), [health evidence](docs/phase8/final_health.json) |
 
 ## Limitations and data integrity
 
